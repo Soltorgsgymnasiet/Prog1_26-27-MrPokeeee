@@ -13,6 +13,13 @@ static string ReplaceCharInString(string text, int position, char letter)
     return text;
 }
 
+while (true)
+{
+    Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
+    string word = Console.ReadLine();
+    
+}
+
 ///Skapa ett Hangman spel!
 ///Be först användaren mata in ett ord.
 ///Be sedan användaren (eller en annan användare) att mata in en bokstav.
