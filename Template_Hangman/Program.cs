@@ -13,11 +13,42 @@ static string ReplaceCharInString(string text, int position, char letter)
     return text;
 }
 
+string word = "";
 while (true)
 {
+
+    string gissning = "";
     Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
-    string word = Console.ReadLine();
-    
+    string färdigt = Console.ReadLine();
+    Console.Clear();
+    Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
+    färdigt.ToLower();
+    for (int i = 0; i < färdigt.Length; i++)
+    {
+        Console.Write($"Vad gissar ni på för bokstav: ");
+        // om det har varit * innan 
+        if (färdigt[i] != '*')
+        {
+            word += färdigt[i];
+            continue;
+        }
+        // lägger till * om det inte är rätt bosktav
+        if (färdigt[i] != gissning[0])
+        {
+            word += "*";
+
+        }
+        else
+         // Lägger till bosktav om det är rätt
+        {
+            word += gissning[0];
+
+
+        }
+
+    }
+    Console.WriteLine(word);
+
 }
 
 ///Skapa ett Hangman spel!
