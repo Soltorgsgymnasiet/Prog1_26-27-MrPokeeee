@@ -1,4 +1,6 @@
-﻿/// <summary>
+﻿using System.ComponentModel.Design;
+
+/// <summary>
 /// Returns a string with a single character replaced at the given position.
 /// <param name="text">String to be modified.</param>
 /// <param name="position">The index where the character will be replaced.</param>
@@ -12,20 +14,50 @@ static string ReplaceCharInString(string text, int position, char letter)
 
     return text;
 }
+Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
+string köra = Console.ReadLine().ToLower();
 
 string word = "";
-while (true)
-{
+string gissning = "";
+int l = 0;
 
-    string gissning = "";
+while (köra == "köra")
+{
     Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
     string färdigt = Console.ReadLine();
+    Console.WriteLine("Det finns tre svårighetsgrader?");
+    Console.Write("1 = Lätt   2 = Normalt   3 = Svårt");
+    Console.Write("Vilken vill du sätta denna runda på: ");
+    //bestämer hur många gånger de kan ha fel innan de förlorar
+    String svårhetsgrad = Console.ReadLine();
+    switch (svårhetsgrad)
+    {
+        case "1":
+            l = 20; break;
+
+        case "2":
+            l = 11; break;
+
+        case "3":
+            l = 3; break;
+
+        default:
+            Console.Write("Secret level");
+            l = 1; break;
+    }
+    
     Console.Clear();
     Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
     färdigt.ToLower();
     for (int i = 0; i < färdigt.Length; i++)
     {
-        Console.Write($"Vad gissar ni på för bokstav: ");
+        Console.Write("Vad gissar ni på för bokstav: ");
+        string bokstav = Console.ReadLine();
+        if (bokstav.Length > 1)
+        {
+            Console.WriteLine("En bokstav snälla tack!");
+        }
+        
         // om det har varit * innan 
         if (färdigt[i] != '*')
         {
@@ -47,9 +79,12 @@ while (true)
         }
 
     }
+    
+
     Console.WriteLine(word);
 
 }
+
 
 ///Skapa ett Hangman spel!
 ///Be först användaren mata in ett ord.
