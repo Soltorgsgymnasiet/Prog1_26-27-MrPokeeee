@@ -17,7 +17,6 @@ static string ReplaceCharInString(string text, int position, char letter)
 Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
 string köra = Console.ReadLine().ToLower();
 
-string word = "";
 string gissning = "";
 int l = 0;
 
@@ -25,9 +24,11 @@ while (köra == "köra")
 {
     Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
     string färdigt = Console.ReadLine();
+
     Console.WriteLine("Det finns tre svårighetsgrader?");
     Console.Write("1 = Lätt   2 = Normalt   3 = Svårt");
     Console.Write("Vilken vill du sätta denna runda på: ");
+
     //bestämer hur många gånger de kan ha fel innan de förlorar
     String svårhetsgrad = Console.ReadLine();
     switch (svårhetsgrad)
@@ -49,38 +50,20 @@ while (köra == "köra")
     Console.Clear();
     Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
     färdigt.ToLower();
+    string word = new ('*', färdigt.Length);
+    Console.WriteLine(word);
+    // Kommer fortsätta tills loopen har gått igenom hela loppen
     for (int i = 0; i < färdigt.Length; i++)
     {
-        Console.Write("Vad gissar ni på för bokstav: ");
-        string bokstav = Console.ReadLine();
-        if (bokstav.Length > 1)
-        {
-            Console.WriteLine("En bokstav snälla tack!");
-        }
+        word += "*";
         
-        // om det har varit * innan 
-        if (färdigt[i] != '*')
-        {
-            word += färdigt[i];
-            continue;
-        }
-        // lägger till * om det inte är rätt bosktav
-        if (färdigt[i] != gissning[0])
-        {
-            word += "*";
-
-        }
-        else
-         // Lägger till bosktav om det är rätt
-        {
-            word += gissning[0];
-
-
-        }
 
     }
-    
-
+    while (true)
+    {
+        
+    }
+    // int i = 0; i < färdigt.Length; i++
     Console.WriteLine(word);
 
 }
