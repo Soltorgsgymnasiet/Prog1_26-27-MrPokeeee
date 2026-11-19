@@ -16,9 +16,9 @@ static string ReplaceCharInString(string text, int position, char letter)
 }
 Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
 string köra = Console.ReadLine().ToLower();
-
+string gissarrätt;
 string gissning = "";
-int l = 0;
+int liv = 0;
 
 while (köra == "köra")
 {
@@ -34,35 +34,63 @@ while (köra == "köra")
     switch (svårhetsgrad)
     {
         case "1":
-            l = 20; break;
+            liv = 20; break;
 
         case "2":
-            l = 11; break;
+            liv = 11; break;
 
         case "3":
-            l = 3; break;
+            liv = 3; break;
 
         default:
             Console.Write("Secret level");
-            l = 1; break;
+            liv = 1; break;
     }
     
     Console.Clear();
     Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
     färdigt.ToLower();
-    string word = new ('*', färdigt.Length);
+    string word = färdigt;
+    word = new ('_', färdigt.Length);
     Console.WriteLine(word);
-    // Kommer fortsätta tills loopen har gått igenom hela loppen
-    for (int i = 0; i < färdigt.Length; i++)
+    // tar bort ett liv om ett fel
+    for(; ; )
     {
-        word += "*";
-        
+        if (färdigt == word)
+        {
+            Console.WriteLine("You did it ^-^ ");
+        }
+        gissning = Console.ReadLine();
+        if (gissning.Length == 1)
+        {
+            for (int i = 0; i < färdigt.Length; i++)
+            {
+                gissarrätt = "false";
+                if (färdigt[i] == gissning[0])
+                {
+                    färdigt[i] = gissning;
+                    gissarrätt = "true";
+                }
+            }
+        }
+        else if(gissning != färdigt)
+        {
+            Console.WriteLine("Fel");
+            liv--;
+        }
+    }
+    
 
-    }
-    while (true)
-    {
-        
-    }
+
+
+
+
+        // Kommer fortsätta tills loopen har gått igenom hela loppen
+
+        while (true)
+        {
+
+        }
     // int i = 0; i < färdigt.Length; i++
     Console.WriteLine(word);
 
