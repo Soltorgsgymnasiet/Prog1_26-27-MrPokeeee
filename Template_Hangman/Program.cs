@@ -41,8 +41,10 @@ while (true)
     Console.Clear();
     Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
     string köra = Console.ReadLine().ToLower();
+
     if (köra == "köra")
     {
+        
         Console.WriteLine("Vilkent gamemode vill du ha? \n\n Ett slumpmessigt ord: 1 \n\n Ditt egna ord: 2 \n");
         spelläge = Console.ReadLine();
 
@@ -54,15 +56,17 @@ while (true)
 
             //Liv segmenetet
             liv = svårhetsgrad();
+
+            // Gör det finnare, samt fixar så man faktiskt kan börja gissa till ordet
             Console.Clear();
-            Console.WriteLine(färdigt);
+            färdigt.ToLower();
             word = färdigt;
             word = new('_', färdigt.Length);
+            Console.WriteLine(word);
 
             //Går in till gissnings segmentet
             GissningssDel(ref gissarrätt, ref hållkoll, ref gissning, ref liv, färdigt, ref word);
             Console.WriteLine(word);
-            break;
         }
         else if ("2" == spelläge)
         {
@@ -72,6 +76,7 @@ while (true)
             //Liv segmentet
             liv = svårhetsgrad();
 
+            // Gör det finnare, samt fixar så man faktiskt kan börja gissa till ordet
             Console.Clear();
             Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
             färdigt.ToLower();
@@ -82,7 +87,6 @@ while (true)
             //Går in till gissnings segmentet
             GissningssDel(ref gissarrätt, ref hållkoll, ref gissning, ref liv, färdigt, ref word);
             Console.WriteLine(word);
-
         }
         köra = "";
     }
