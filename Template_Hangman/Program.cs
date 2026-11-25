@@ -26,8 +26,7 @@ HttpClient sharedClient = new()
 };
 
 
-Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
-string köra = Console.ReadLine().ToLower();
+bool hållkoll = false;
 bool gissarrätt = false;
 string gissning = "";
 int liv = 0;
@@ -37,50 +36,60 @@ string word = "";
 string användabokstäver = "";
 
 
-while (köra == "köra")
+while (true)
 {
-    Console.WriteLine("Vilkent gamemode vill du ha? \n\n Ett slumpmessigt ord: 1 \n\n Ditt egna ord: 2 \n");
-    spelläge = Console.ReadLine();
-    
-    if ("1" == spelläge)
+    Console.Clear();
+    Console.Write($"Hejsan, vill ni Köra spelet eller Stänga av: ");
+    string köra = Console.ReadLine().ToLower();
+    if (köra == "köra")
     {
-        //Tar ett ord och trimar den så det blir bara ordet 
-        färdigt = await sharedClient.GetStringAsync("");
-        färdigt = färdigt.Trim('[', ']', '"');
+        Console.WriteLine("Vilkent gamemode vill du ha? \n\n Ett slumpmessigt ord: 1 \n\n Ditt egna ord: 2 \n");
+        spelläge = Console.ReadLine();
 
-        //Liv segmenetet
-        liv = svårhetsgrad();
-        Console.Clear();
-        Console.WriteLine(färdigt);
-        word = färdigt;
-        word = new('_', färdigt.Length);
+        if ("1" == spelläge)
+        {
+            //Tar ett ord och trimar den så det blir bara ordet 
+            färdigt = await sharedClient.GetStringAsync("");
+            färdigt = färdigt.Trim('[', ']', '"');
 
-        //Går in till gissnings segmentet
-        GissningssDel(ref gissarrätt, ref gissning, ref liv, färdigt, ref word);
-        Console.WriteLine(word);
+            //Liv segmenetet
+            liv = svårhetsgrad();
+            Console.Clear();
+            Console.WriteLine(färdigt);
+            word = färdigt;
+            word = new('_', färdigt.Length);
+
+            //Går in till gissnings segmentet
+            GissningssDel(ref gissarrätt, ref hållkoll, ref gissning, ref liv, färdigt, ref word);
+            Console.WriteLine(word);
+            break;
+        }
+        else if ("2" == spelläge)
+        {
+            Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
+            färdigt = Console.ReadLine();
+
+            //Liv segmentet
+            liv = svårhetsgrad();
+
+            Console.Clear();
+            Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
+            färdigt.ToLower();
+            word = färdigt;
+            word = new('_', färdigt.Length);
+            Console.WriteLine(word);
+
+            //Går in till gissnings segmentet
+            GissningssDel(ref gissarrätt, ref hållkoll, ref gissning, ref liv, färdigt, ref word);
+            Console.WriteLine(word);
+
+        }
+        köra = "";
+    }
+    else if (köra == "stop")
+    {
         break;
     }
-    else if("2" == spelläge)
-    {
-        Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
-        färdigt = Console.ReadLine();
-
-        //Liv segmentet
-        liv = svårhetsgrad();
-
-        Console.Clear();
-        Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
-        färdigt.ToLower();
-        word = färdigt;
-        word = new('_', färdigt.Length);
-        Console.WriteLine(word);
-
-        //Går in till gissnings segmentet
-        GissningssDel(ref gissarrätt, ref gissning, ref liv, färdigt, ref word);
-        Console.WriteLine(word);
-        break;
-    }
-    
 }
 
 // Sätter ens liv
@@ -111,7 +120,7 @@ static int svårhetsgrad()
 }
 
 // Här är sjävlaste koden för gissnings bitten av hänga gubbe
-static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv, string färdigt, ref string word)
+static void GissningssDel(ref bool gissarrätt, ref bool hållkoll, ref string gissning, ref int liv, string färdigt, ref string word)
 {
     for (; ; )
     {
@@ -126,13 +135,25 @@ static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv
             // Denna loop håller på tills man har gått igenom varje bokstav i ordet man är efter för att titta om gissningen är rätt
             for (int i = 0; i < färdigt.Length; i++)
             {
+                hållkoll = false;
                 gissarrätt = false;
                 if (färdigt[i] == gissning[0])
                 {
+                    // Om bokstaven x i färdigt är lika med gissning så kommer den att byta ut respektive _ i "word" så den får de rätta bokstaven
                     word = ReplaceCharInString(word, i, gissning[0]);
                     Console.WriteLine(word);
                     gissarrätt = true;
+                    
                 }
+                if (gissarrätt == true)
+                {
+                    hållkoll = true;
+                }
+            }
+            if (hållkoll == false)
+            {
+                liv--;
+                Console.WriteLine(liv);
             }
         }
         else if (gissning != färdigt)
@@ -148,7 +169,7 @@ static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv
         }
     }
 }
-static string 
+
 
 
 ///Skapa ett Hangman spel!
