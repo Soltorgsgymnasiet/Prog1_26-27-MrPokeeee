@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 /// <param name="letter">The replacement character.</param>
 /// <returns>A string with the given character replaced at the given index.</returns>
 /// </summary>
-Console.Title= "Hänga gubbe";
+Console.Title = "Hänga gubbe";
 static string ReplaceCharInString(string text, int position, char letter)
 {
     text = text.Remove(position, 1);
@@ -33,9 +33,9 @@ int liv = 0;
 string spelläge = "";
 string färdigt = "";
 string word = "";
-string användabokstäver = "";
-string fellgissatboks = "";
-string JaellNej = "";
+string fellgissatbokstäver = "";
+string gammalfellgissatbosktäver = "";
+int SammanlagdaAntalFörsök = 0;
 
 while (true)
 {
@@ -45,7 +45,7 @@ while (true)
 
     if (köra == "j")
     {
-        
+        //Console.WriteLine(Hejsan)
         Console.WriteLine("Vilkent gamemode vill du ha? \n\n Ett slumpmessigt ord: 1 \n\n Ditt egna ord: 2 \n");
         spelläge = Console.ReadLine();
 
@@ -66,7 +66,7 @@ while (true)
             Console.WriteLine(word);
 
             //Går in till gissnings segmentet
-            GissningssDel(ref gissarrätt, ref gissning, ref liv, färdigt, ref word, ref fellgissatboks);
+            GissningssDel(ref gissarrätt, ref köra, ref gammalfellgissatbosktäver, ref gissning, ref liv, färdigt, ref word, ref fellgissatbokstäver);
             Console.WriteLine(word);
         }
         else if ("2" == spelläge)
@@ -86,8 +86,9 @@ while (true)
             Console.WriteLine(word);
 
             //Går in till gissnings segmentet
-            GissningssDel(ref gissarrätt, ref gissning, ref liv, färdigt, ref word, ref fellgissatboks);
+            GissningssDel(ref gissarrätt, ref köra, ref gammalfellgissatbosktäver, ref gissning, ref liv, färdigt, ref word, ref fellgissatbokstäver);
             Console.WriteLine(word);
+
         }
         köra = "";
     }
@@ -125,7 +126,7 @@ static int svårhetsgrad()
 }
 
 // Här är sjävlaste koden för gissnings bitten av hänga gubbe
-static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv, string färdigt, ref string word, ref string fellgissatboks)
+static void GissningssDel(ref bool gissarrätt, ref string köra, ref string gammalfellgissatbosktäver, ref string gissning, ref int liv, string färdigt, ref string word, ref string fellgissatbokstäver)
 {
     for (; ; )
     {
@@ -134,32 +135,45 @@ static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv
             Console.WriteLine("You did it ^-^ ");
             break;
         }
-        
+
         gissning = Console.ReadLine();
         if (gissning.Length == 1)
         {
 
             // Denna loop håller på tills man har gått igenom varje bokstav i ordet man är efter för att titta om gissningen är rätt
-            
+
             gissarrätt = false;
             for (int i = 0; i < färdigt.Length; i++)
             {
-                
+
                 if (färdigt[i] == gissning[0])
                 {
-                    // Om bokstaven x i färdigt är lika med gissning så kommer den att byta ut respektive _ i "word" så den får de rätta bokstaven
+                    // Om bokstaven x i färdigt är lika med gissning så kommer den att byta ut respektive _, i "word" så den får de rätta bokstaven
                     word = ReplaceCharInString(word, i, gissning[0]);
                     Console.Clear();
-                    Console.WriteLine($"{word} \n\n {liv} {fellgissatboks}");
+                    Console.WriteLine($"{word} \n\nDu har {liv} liv \n\nAlla felaktiga bokstäver du har gissat på: {fellgissatbokstäver}");
                     gissarrätt = true;
-                    
                 }
             }
+            
             if (gissarrätt == false)
             {
                 liv--;
                 Console.WriteLine(liv);
+                Console.Clear();
+                if (fellgissatbokstäver.Contains(gissning[0]))
+                {
+                    Console.WriteLine("Du har redan gissat på det här");
+                    gammalfellgissatbosktäver = fellgissatbokstäver;
+                }
+                else
+                {
+                    fellgissatbokstäver += gissning;
+                    gammalfellgissatbosktäver = fellgissatbokstäver;
+                }
+                Console.WriteLine($"{word} \n\n Du har {liv} liv \n\n Alla felaktiga bokstäver du har gissat på: {gammalfellgissatbosktäver}");
             }
+
         }
         else if (gissning != färdigt)
         {
@@ -169,10 +183,11 @@ static void GissningssDel(ref bool gissarrätt, ref string gissning, ref int liv
         }
         if (liv == 0)
         {
-            Console.WriteLine($"{liv} kvar  Du förlora :3");
+            Console.Beep();
+            Console.Write($"{liv} kvar  Du förlora :3 \n\n Ordet var {färdigt} \n Om 5 sekunder så går du tillbaka till början :3");
+            Thread.Sleep(TimeSpan.FromSeconds(5));
             break;
         }
-        
     }
 }
 
