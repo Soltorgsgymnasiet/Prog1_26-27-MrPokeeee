@@ -42,15 +42,17 @@ while (true)
     Console.Clear();
     Console.Write($"Vill du sätta igång spelet?  [J/N] ");
     string köra = Console.ReadLine().ToLower();
-
+    
     if (köra == "j")
     {
+        Console.Clear();
         //Console.WriteLine(Hejsan)
         Console.WriteLine("Vilkent gamemode vill du ha? \n\n Ett slumpmessigt ord: 1 \n\n Ditt egna ord: 2 \n");
         spelläge = Console.ReadLine();
 
         if ("1" == spelläge)
         {
+            Console.Clear();
             //Tar ett ord och trimar den så det blir bara ordet 
             färdigt = await sharedClient.GetStringAsync("");
             färdigt = färdigt.Trim('[', ']', '"');
@@ -62,6 +64,7 @@ while (true)
             Console.Clear();
             färdigt.ToLower();
             word = färdigt;
+            //Gör om ordet till massor av "_" som är lika med antalet bokstäver i ordet sig själv
             word = new('_', färdigt.Length);
             Console.WriteLine(word);
 
@@ -73,7 +76,7 @@ while (true)
         {
             Console.Write($"Hejsan spelare 1: Välj ett ord för att börja spela: ");
             färdigt = Console.ReadLine();
-
+            Console.Clear();
             //Liv segmentet
             liv = svårhetsgrad();
 
@@ -82,6 +85,7 @@ while (true)
             Console.WriteLine("Nu kan de andra spelare titta på skärmen och börja spelet ^-^");
             färdigt.ToLower();
             word = färdigt;
+            //Gör om ordet till massor av "_" som är lika med antalet bokstäver i ordet sig själv
             word = new('_', färdigt.Length);
             Console.WriteLine(word);
 
@@ -103,8 +107,8 @@ static int svårhetsgrad()
 {
     int liv;
     Console.WriteLine("Det finns tre svårighetsgrader?");
-    Console.WriteLine("1 = Lätt   2 = Normalt   3 = Svårt");
-    Console.Write("Vad är det mi vill ha: ");
+    Console.WriteLine("1 = Lätt [20liv] \n 2 = Normalt [11liv] \n  3 = Svårt [3liv]");
+    Console.Write("Vad är dett önskade svårhetsgrad: ");
     //bestämer hur många gånger de kan ha fel innan de förlorar
     String svårhetsgrad = Console.ReadLine();
     switch (svårhetsgrad)
@@ -119,7 +123,13 @@ static int svårhetsgrad()
             liv = 3; break;
 
         default:
-            Console.Write("Secret level");
+            Console.Write("Secret level ^-^ ");
+            Thread.Sleep(2000);
+            Console.WriteLine(" \nGe min kod bara några sekunder.....");
+            Thread.Sleep(5000);
+            Console.WriteLine("\nUrsäkta, är nytt med sånt här");
+            Thread.Sleep(2000);
+            Console.Clear();
             liv = 1; break;
     }
     return liv;
@@ -128,6 +138,7 @@ static int svårhetsgrad()
 // Här är sjävlaste koden för gissnings bitten av hänga gubbe
 static void GissningssDel(ref bool gissarrätt, ref string köra, ref string gammalfellgissatbosktäver, ref string gissning, ref int liv, string färdigt, ref string word, ref string fellgissatbokstäver)
 {
+    
     for (; ; )
     {
         if (färdigt == word)
