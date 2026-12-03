@@ -35,14 +35,14 @@ string färdigt = "";
 string word = "";
 string fellgissatbokstäver = "";
 string gammalfellgissatbosktäver = "";
-int SammanlagdaAntalFörsök = 0;
+string köra = "";
 
 while (true)
 {
     Console.Clear();
     Console.Write($"Vill du sätta igång spelet?  [J/N] ");
-    string köra = Console.ReadLine().ToLower();
-    
+    köra = Console.ReadLine().ToLower();
+
     if (köra == "j")
     {
         Console.Clear();
@@ -100,104 +100,112 @@ while (true)
     {
         break;
     }
-}
 
-// Sätter ens liv
-static int svårhetsgrad()
-{
-    int liv;
-    Console.WriteLine("Det finns tre svårighetsgrader?");
-    Console.WriteLine("1 = Lätt [20liv] \n 2 = Normalt [11liv] \n  3 = Svårt [3liv]");
-    Console.Write("Vad är dett önskade svårhetsgrad: ");
-    //bestämer hur många gånger de kan ha fel innan de förlorar
-    String svårhetsgrad = Console.ReadLine();
-    switch (svårhetsgrad)
+
+    // Sätter ens liv
+    static int svårhetsgrad()
     {
-        case "1":
-            liv = 20; break;
-
-        case "2":
-            liv = 11; break;
-
-        case "3":
-            liv = 3; break;
-
-        default:
-            Console.Write("Secret level ^-^ ");
-            Thread.Sleep(2000);
-            Console.WriteLine(" \nGe min kod bara några sekunder.....");
-            Thread.Sleep(5000);
-            Console.WriteLine("\nUrsäkta, är nytt med sånt här");
-            Thread.Sleep(2000);
-            Console.Clear();
-            liv = 1; break;
-    }
-    return liv;
-}
-
-// Här är sjävlaste koden för gissnings bitten av hänga gubbe
-static void GissningssDel(ref bool gissarrätt, ref string köra, ref string gammalfellgissatbosktäver, ref string gissning, ref int liv, string färdigt, ref string word, ref string fellgissatbokstäver)
-{
-    
-    for (; ; )
-    {
-        if (färdigt == word)
+        int liv;
+        Console.WriteLine("Det finns tre svårighetsgrader?");
+        Console.WriteLine("1 = Lätt [20liv] \n 2 = Normalt [11liv] \n  3 = Svårt [3liv]");
+        Console.Write("Vad är dett önskade svårhetsgrad: ");
+        //bestämer hur många gånger de kan ha fel innan de förlorar
+        String svårhetsgrad = Console.ReadLine();
+        switch (svårhetsgrad)
         {
-            Console.WriteLine("You did it ^-^ ");
-            break;
-        }
+            case "1":
+                liv = 20; break;
 
-        gissning = Console.ReadLine();
-        if (gissning.Length == 1)
-        {
+            case "2":
+                liv = 11; break;
 
-            // Denna loop håller på tills man har gått igenom varje bokstav i ordet man är efter för att titta om gissningen är rätt
+            case "3":
+                liv = 3; break;
 
-            gissarrätt = false;
-            for (int i = 0; i < färdigt.Length; i++)
-            {
-
-                if (färdigt[i] == gissning[0])
-                {
-                    // Om bokstaven x i färdigt är lika med gissning så kommer den att byta ut respektive _, i "word" så den får de rätta bokstaven
-                    word = ReplaceCharInString(word, i, gissning[0]);
-                    Console.Clear();
-                    Console.WriteLine($"{word} \n\nDu har {liv} liv \n\nAlla felaktiga bokstäver du har gissat på: {fellgissatbokstäver}");
-                    gissarrätt = true;
-                }
-            }
-            
-            if (gissarrätt == false)
-            {
-                liv--;
-                Console.WriteLine(liv);
+            default:
+                Console.Write("Secret level ^-^ ");
+                Thread.Sleep(2000);
+                Console.WriteLine(" \nGe min kod bara några sekunder.....");
+                Thread.Sleep(5000);
+                Console.WriteLine("\nUrsäkta, är nytt med sånt här");
+                Thread.Sleep(2000);
                 Console.Clear();
-                if (fellgissatbokstäver.Contains(gissning[0]))
-                {
-                    Console.WriteLine("Du har redan gissat på det här");
-                    gammalfellgissatbosktäver = fellgissatbokstäver;
-                }
-                else
-                {
-                    fellgissatbokstäver += gissning;
-                    gammalfellgissatbosktäver = fellgissatbokstäver;
-                }
-                Console.WriteLine($"{word} \n\n Du har {liv} liv \n\n Alla felaktiga bokstäver du har gissat på: {gammalfellgissatbosktäver}");
-            }
+                liv = 1; break;
+        }
+        return liv;
+    }
 
-        }
-        else if (gissning != färdigt)
+    // Här är sjävlaste koden för gissnings bitten av hänga gubbe
+    static void GissningssDel(ref bool gissarrätt, ref string köra, ref string gammalfellgissatbosktäver, ref string gissning, ref int liv, string färdigt, ref string word, ref string fellgissatbokstäver)
+    {
+
+        for (; ; )
         {
-            Console.WriteLine("Fel");
-            liv--;
-            Console.WriteLine($"Du har bara {liv} liv kvar");
-        }
-        if (liv == 0)
-        {
-            Console.Beep();
-            Console.Write($"{liv} kvar  Du förlora :3 \n\n Ordet var {färdigt} \n Om 5 sekunder så går du tillbaka till början :3");
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            break;
+            // Om man lyckasd gissa rätt på ordet så händer detta.
+            if (färdigt == word)
+            {
+                Console.WriteLine("You did it ^-^ ");
+                Thread.Sleep(5000);
+                gammalfellgissatbosktäver = "";
+                fellgissatbokstäver = "";
+                break;
+            }
+            // Bitt kod där den tittar vad man gissar.
+            gissning = Console.ReadLine();
+            if (gissning.Length == 1)
+            {
+
+                // Denna loop håller på tills man har gått igenom varje bokstav i ordet man är efter för att titta om gissningen är rätt
+
+                gissarrätt = false;
+                for (int i = 0; i < färdigt.Length; i++)
+                {
+
+                    if (färdigt[i] == gissning[0])
+                    {
+                        // Om bokstaven x i färdigt är lika med gissning så kommer den att byta ut respektive _, i "word" så den får de rätta bokstaven
+                        word = ReplaceCharInString(word, i, gissning[0]);
+                        Console.Clear();
+                        Console.WriteLine($"{word} \n\nDu har {liv} liv \n\nAlla felaktiga bokstäver du har gissat på: {fellgissatbokstäver}");
+                        gissarrätt = true;
+                    }
+                }
+                // om ens gissning är fel
+                if (gissarrätt == false)
+                {
+                    liv--;
+                    Console.WriteLine(liv);
+                    Console.Clear();
+                    if (fellgissatbokstäver.Contains(gissning[0]))
+                    {
+                        Console.WriteLine("Du har redan gissat på det här");
+                        gammalfellgissatbosktäver = fellgissatbokstäver;
+                    }
+                    else
+                    {
+                        fellgissatbokstäver += gissning;
+                        gammalfellgissatbosktäver = fellgissatbokstäver;
+                    }
+                    Console.WriteLine($"{word} \n\n Du har {liv} liv \n\n Alla felaktiga bokstäver du har gissat på: {gammalfellgissatbosktäver}");
+                }
+
+            }
+            else if (gissning != färdigt)
+            {
+                Console.WriteLine("Fel");
+                liv--;
+                Console.WriteLine($"Du har bara {liv} liv kvar");
+            }
+            // Om man misslyckas med att gissa till rätt ord
+            if (liv == 0)
+            {
+                Console.Beep();
+                Console.Write($"{liv} kvar  Du förlora :3 \n\n Ordet var {färdigt} \n Om 5 sekunder så går du tillbaka till början :3");
+                Thread.Sleep(TimeSpan.FromSeconds(5));
+                gammalfellgissatbosktäver = "";
+                fellgissatbokstäver = "";
+                break;
+            }
         }
     }
 }
